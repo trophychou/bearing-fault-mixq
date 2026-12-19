@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+torchinductor_*/
+data/raw/CWRU/**/*.mat
+.idea/
+.vscode/
