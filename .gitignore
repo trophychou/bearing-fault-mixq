@@ -5,3 +5,6 @@ torchinductor_*/
 data/raw/CWRU/**/*.mat
 .idea/
 .vscode/
+
+# Vitis Unified IDE workspace (build outputs are large and regenerable)
+hls/vitis_ws/

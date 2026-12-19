@@ -1,6 +1,6 @@
 /********************************************************************************
 * Filename: weights.hpp
-* Date: $Sat Dec 19 16:30:16 2026
+* Date: $Sat Dec 19 18:09:14 2026
 * Description: accelerator main function
 ********************************************************************************/
 //#define DEBUG
@@ -105,7 +105,7 @@ FP_Array<CONV_0_K, CONV_0_ROW_LEN, CONV_0_IN_H, CONV_0_IN_CH, CONV_0_OUT_CH,
          CONV_0_IN_BIT, CONV_0_W_BIT, CONV_0_SIMD * CONV_0_KPF, CONV_0_PE, CONV_0_Kp,
          CONV_0_Np, CONV_0_CASCADE, CONV_0_GUARD_BIT, CONV_0_M_BIT, 
          CONV_0_SIMD_BIT, CONV_0_W_Sep, CONV_0_A_Sep,
-         1, 2, 2, 2>(conv_0_padding_out, conv_0_w, conv_0_array_out, reps);
+         1, 2, 2, 3>(conv_0_padding_out, conv_0_w, conv_0_array_out, reps);
     
 //--------------------Conv 0: Decrease Bit-width--------------------
 stream<ap_uint<CONV_0_ACTP * CONV_0_M_BIT> > conv_0_dec_bw_out("conv_0_dec_bw_out");
@@ -117,11 +117,11 @@ stream<ap_uint<CONV_0_ACTP * CONV_0_OUT_BIT> > conv_0_act_out("conv_0_act_out");
 Activation_Trim<CONV_0_K, CONV_0_IN_W, CONV_0_ROW_LEN, CONV_0_IN_H, CONV_0_OUT_CH,
 CONV_0_IN_BIT, CONV_0_OUT_BIT, CONV_0_W_BIT, CONV_0_INC_BIT, CONV_0_BIAS_BIT,
 CONV_0_L_SHIFT, CONV_0_OCH_PF, CONV_0_ACTP, CONV_0_Np, CONV_0_M_BIT,
-1, 6, 1>(conv_0_dec_bw_out, conv_0_inc, conv_0_bias, conv_0_act_out, reps);
+2, 6, 3>(conv_0_dec_bw_out, conv_0_inc, conv_0_bias, conv_0_act_out, reps);
     
 //--------------------Conv 0: Increase Bit-width--------------------
 stream<ap_uint<CONV_0_OCH_PF * CONV_0_OUT_BIT> > conv_0_layer_out("conv_0_layer_out");
-#pragma HLS STREAM variable = conv_0_layer_out depth = 32
+#pragma HLS STREAM variable = conv_0_layer_out depth = 64
 StreamingDataWidthConverter_Batch<CONV_0_ACTP * CONV_0_OUT_BIT, CONV_0_OCH_PF * CONV_0_OUT_BIT, CONV_0_INC_BW_NUM>(conv_0_act_out, conv_0_layer_out, reps);
 
 #ifdef DEBUG
@@ -137,24 +137,28 @@ print_mavu_DSPopt_stream_through<CONV_0_IN_H, CONV_0_IN_W, CONV_0_OUT_CH, CONV_0
 const unsigned CONV_1_IN_PE = CONV_0_OCH_PF;
 stream<ap_uint<CONV_1_IN_PE * CONV_1_IN_BIT> > &conv_1_in = conv_0_layer_out;
 const unsigned CONV_1_M_BIT = CONV_1_IN_BIT + CONV_1_W_BIT + 8;
-const unsigned CONV_1_SIMD_BIT = 5;
+const unsigned CONV_1_SIMD_BIT = 3;
+const unsigned CONV_1_CASCADE = 4;
 const unsigned CONV_1_ROW_LEN = (CONV_1_IN_W + CONV_1_K - 1 - 1) / CONV_1_Np + 1;
 const unsigned CONV_1_OCH_PF = CONV_1_PE;
 const unsigned CONV_1_DEC_BW_NUM = CONV_1_IN_H * (CONV_1_OUT_CH / CONV_1_OCH_PF) * CONV_1_ROW_LEN;
 const unsigned CONV_1_INC_BW_NUM = CONV_1_IN_H * (CONV_1_OUT_CH / CONV_1_OCH_PF) * CONV_1_IN_W * (CONV_1_OCH_PF / CONV_1_ACTP);
+const unsigned CONV_1_W_Sep = 1;
+const unsigned CONV_1_A_Sep = 2;
     
 //--------------------Conv 1: Reshape and Padding Buffer--------------------
 stream<ap_uint<CONV_1_Np * CONV_1_SIMD * CONV_1_IN_BIT> > conv_1_padding_out("conv_1_padding_out");
-reshape_buffer_SIMD_INPE_S2P<CONV_1_K, CONV_1_IN_H, CONV_1_IN_W, CONV_1_IN_CH, CONV_1_OUT_CH / CONV_1_OCH_PF,
+reshape_buffer_INPE_SIMD_S2P<CONV_1_K, CONV_1_IN_H, CONV_1_IN_W, CONV_1_IN_CH, CONV_1_OUT_CH / CONV_1_OCH_PF,
                              CONV_1_Np, CONV_1_IN_BIT, CONV_1_IN_PE, CONV_1_SIMD, 3,
-                             6, 2, 1, 1, 5,
-                             2, 1>(conv_1_in, conv_1_padding_out, reps);
+                             6, 2, 6, 2, 2, 2>(conv_1_in, conv_1_padding_out, reps);
     
 //--------------------Conv 1: Computing Array--------------------
 stream<ap_uint<CONV_1_Np * CONV_1_OCH_PF * CONV_1_M_BIT> > conv_1_array_out("conv_1_array_out");
-FP_Array_lut<CONV_1_K, CONV_1_ROW_LEN, CONV_1_IN_H, CONV_1_IN_CH, CONV_1_OUT_CH,
-         	 CONV_1_IN_BIT, CONV_1_W_BIT, CONV_1_SIMD * CONV_1_KPF, CONV_1_PE, CONV_1_Kp,
-         	 CONV_1_Np, CONV_1_M_BIT, CONV_1_SIMD_BIT, 1, 2, 2, 4>(conv_1_padding_out, conv_1_w, conv_1_array_out, reps);
+FP_Array<CONV_1_K, CONV_1_ROW_LEN, CONV_1_IN_H, CONV_1_IN_CH, CONV_1_OUT_CH,
+         CONV_1_IN_BIT, CONV_1_W_BIT, CONV_1_SIMD * CONV_1_KPF, CONV_1_PE, CONV_1_Kp,
+         CONV_1_Np, CONV_1_CASCADE, CONV_1_GUARD_BIT, CONV_1_M_BIT, 
+         CONV_1_SIMD_BIT, CONV_1_W_Sep, CONV_1_A_Sep,
+         1, 4, 2, 6>(conv_1_padding_out, conv_1_w, conv_1_array_out, reps);
     
 //--------------------Conv 1: Decrease Bit-width--------------------
 stream<ap_uint<CONV_1_ACTP * CONV_1_M_BIT> > conv_1_dec_bw_out("conv_1_dec_bw_out");
@@ -166,7 +170,7 @@ stream<ap_uint<CONV_1_ACTP * CONV_1_OUT_BIT> > conv_1_act_out("conv_1_act_out");
 Activation_Trim<CONV_1_K, CONV_1_IN_W, CONV_1_ROW_LEN, CONV_1_IN_H, CONV_1_OUT_CH,
 CONV_1_IN_BIT, CONV_1_OUT_BIT, CONV_1_W_BIT, CONV_1_INC_BIT, CONV_1_BIAS_BIT,
 CONV_1_L_SHIFT, CONV_1_OCH_PF, CONV_1_ACTP, CONV_1_Np, CONV_1_M_BIT,
-1, 6, 3>(conv_1_dec_bw_out, conv_1_inc, conv_1_bias, conv_1_act_out, reps);
+2, 6, 4>(conv_1_dec_bw_out, conv_1_inc, conv_1_bias, conv_1_act_out, reps);
     
 //--------------------Conv 1: Increase Bit-width--------------------
 stream<ap_uint<2 * CONV_1_OCH_PF * CONV_1_OUT_BIT> > conv_1_conv_out("conv_1_conv_out");
@@ -198,24 +202,29 @@ print_mavu_DSPopt_stream_through<CONV_1_IN_H / 2, CONV_1_IN_W / 2,
 const unsigned CONV_2_IN_PE = CONV_1_OCH_PF;
 stream<ap_uint<CONV_2_IN_PE * CONV_2_IN_BIT> > &conv_2_in = conv_1_layer_out;
 const unsigned CONV_2_M_BIT = CONV_2_IN_BIT + CONV_2_W_BIT + 8;
-const unsigned CONV_2_SIMD_BIT = 5;
+const unsigned CONV_2_SIMD_BIT = 3;
+const unsigned CONV_2_CASCADE = 4;
 const unsigned CONV_2_ROW_LEN = (CONV_2_IN_W + CONV_2_K - 1 - 1) / CONV_2_Np + 1;
 const unsigned CONV_2_OCH_PF = CONV_2_PE;
 const unsigned CONV_2_DEC_BW_NUM = CONV_2_IN_H * (CONV_2_OUT_CH / CONV_2_OCH_PF) * CONV_2_ROW_LEN;
 const unsigned CONV_2_INC_BW_NUM = CONV_2_IN_H * (CONV_2_OUT_CH / CONV_2_OCH_PF) * CONV_2_IN_W * (CONV_2_OCH_PF / CONV_2_ACTP);
+const unsigned CONV_2_W_Sep = 1;
+const unsigned CONV_2_A_Sep = 2;
     
 //--------------------Conv 2: Reshape and Padding Buffer--------------------
 stream<ap_uint<CONV_2_Np * CONV_2_SIMD * CONV_2_IN_BIT> > conv_2_padding_out("conv_2_padding_out");
 reshape_buffer_SIMD_INPE_S2P<CONV_2_K, CONV_2_IN_H, CONV_2_IN_W, CONV_2_IN_CH, CONV_2_OUT_CH / CONV_2_OCH_PF,
                              CONV_2_Np, CONV_2_IN_BIT, CONV_2_IN_PE, CONV_2_SIMD, 3,
-                             5, 2, 3, 1, 4,
-                             2, 1>(conv_2_in, conv_2_padding_out, reps);
+                             5, 2, 1, 3, 6,
+                             2, 3>(conv_2_in, conv_2_padding_out, reps);
     
 //--------------------Conv 2: Computing Array--------------------
 stream<ap_uint<CONV_2_Np * CONV_2_OCH_PF * CONV_2_M_BIT> > conv_2_array_out("conv_2_array_out");
-FP_Array_lut<CONV_2_K, CONV_2_ROW_LEN, CONV_2_IN_H, CONV_2_IN_CH, CONV_2_OUT_CH,
-         	 CONV_2_IN_BIT, CONV_2_W_BIT, CONV_2_SIMD * CONV_2_KPF, CONV_2_PE, CONV_2_Kp,
-         	 CONV_2_Np, CONV_2_M_BIT, CONV_2_SIMD_BIT, 1, 2, 2, 5>(conv_2_padding_out, conv_2_w, conv_2_array_out, reps);
+FP_Array<CONV_2_K, CONV_2_ROW_LEN, CONV_2_IN_H, CONV_2_IN_CH, CONV_2_OUT_CH,
+         CONV_2_IN_BIT, CONV_2_W_BIT, CONV_2_SIMD * CONV_2_KPF, CONV_2_PE, CONV_2_Kp,
+         CONV_2_Np, CONV_2_CASCADE, CONV_2_GUARD_BIT, CONV_2_M_BIT, 
+         CONV_2_SIMD_BIT, CONV_2_W_Sep, CONV_2_A_Sep,
+         1, 4, 2, 7>(conv_2_padding_out, conv_2_w, conv_2_array_out, reps);
     
 //--------------------Conv 2: Decrease Bit-width--------------------
 stream<ap_uint<CONV_2_ACTP * CONV_2_M_BIT> > conv_2_dec_bw_out("conv_2_dec_bw_out");
@@ -227,7 +236,7 @@ stream<ap_uint<CONV_2_ACTP * CONV_2_OUT_BIT> > conv_2_act_out("conv_2_act_out");
 Activation_Trim<CONV_2_K, CONV_2_IN_W, CONV_2_ROW_LEN, CONV_2_IN_H, CONV_2_OUT_CH,
 CONV_2_IN_BIT, CONV_2_OUT_BIT, CONV_2_W_BIT, CONV_2_INC_BIT, CONV_2_BIAS_BIT,
 CONV_2_L_SHIFT, CONV_2_OCH_PF, CONV_2_ACTP, CONV_2_Np, CONV_2_M_BIT,
-1, 5, 4>(conv_2_dec_bw_out, conv_2_inc, conv_2_bias, conv_2_act_out, reps);
+2, 5, 5>(conv_2_dec_bw_out, conv_2_inc, conv_2_bias, conv_2_act_out, reps);
     
 //--------------------Conv 2: Increase Bit-width--------------------
 stream<ap_uint<CONV_2_OCH_PF * CONV_2_OUT_BIT> > conv_2_layer_out("conv_2_layer_out");
@@ -247,7 +256,7 @@ print_mavu_DSPopt_stream_through<CONV_2_IN_H, CONV_2_IN_W, CONV_2_OUT_CH, CONV_2
 const unsigned CONV_3_IN_PE = CONV_2_OCH_PF;
 stream<ap_uint<CONV_3_IN_PE * CONV_3_IN_BIT> > &conv_3_in = conv_2_layer_out;
 const unsigned CONV_3_M_BIT = CONV_3_IN_BIT + CONV_3_W_BIT + 9;
-const unsigned CONV_3_SIMD_BIT = 5;
+const unsigned CONV_3_SIMD_BIT = 3;
 const unsigned CONV_3_CASCADE = 4;
 const unsigned CONV_3_ROW_LEN = (CONV_3_IN_W + CONV_3_K - 1 - 1) / CONV_3_Np + 1;
 const unsigned CONV_3_OCH_PF = CONV_3_PE;
@@ -260,8 +269,8 @@ const unsigned CONV_3_A_Sep = 2;
 stream<ap_uint<CONV_3_Np * CONV_3_SIMD * CONV_3_IN_BIT> > conv_3_padding_out("conv_3_padding_out");
 reshape_buffer_SIMD_INPE_S2P<CONV_3_K, CONV_3_IN_H, CONV_3_IN_W, CONV_3_IN_CH, CONV_3_OUT_CH / CONV_3_OCH_PF,
                              CONV_3_Np, CONV_3_IN_BIT, CONV_3_IN_PE, CONV_3_SIMD, 3,
-                             5, 2, 3, 2, 5,
-                             2, 2>(conv_3_in, conv_3_padding_out, reps);
+                             5, 2, 1, 4, 7,
+                             2, 4>(conv_3_in, conv_3_padding_out, reps);
     
 //--------------------Conv 3: Computing Array--------------------
 stream<ap_uint<CONV_3_Np * CONV_3_OCH_PF * CONV_3_M_BIT> > conv_3_array_out("conv_3_array_out");
@@ -269,7 +278,7 @@ FP_Array<CONV_3_K, CONV_3_ROW_LEN, CONV_3_IN_H, CONV_3_IN_CH, CONV_3_OUT_CH,
          CONV_3_IN_BIT, CONV_3_W_BIT, CONV_3_SIMD * CONV_3_KPF, CONV_3_PE, CONV_3_Kp,
          CONV_3_Np, CONV_3_CASCADE, CONV_3_GUARD_BIT, CONV_3_M_BIT, 
          CONV_3_SIMD_BIT, CONV_3_W_Sep, CONV_3_A_Sep,
-         1, 3, 2, 6>(conv_3_padding_out, conv_3_w, conv_3_array_out, reps);
+         1, 5, 2, 8>(conv_3_padding_out, conv_3_w, conv_3_array_out, reps);
     
 //--------------------Conv 3: Decrease Bit-width--------------------
 stream<ap_uint<CONV_3_ACTP * CONV_3_M_BIT> > conv_3_dec_bw_out("conv_3_dec_bw_out");
