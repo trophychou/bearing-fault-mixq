@@ -1,0 +1,251 @@
+{
+  "layers": [
+    {
+      "layer_idx": 0,
+      "wbit": 4,
+      "abit": 8,
+      "wbit_index": 2,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 2,
+      "outplane": 16
+    },
+    {
+      "layer_idx": 1,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 16,
+      "outplane": 16
+    },
+    {
+      "layer_idx": 2,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 16,
+      "outplane": 32
+    },
+    {
+      "layer_idx": 3,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 32,
+      "outplane": 32
+    },
+    {
+      "layer_idx": 4,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 32,
+      "outplane": 48
+    },
+    {
+      "layer_idx": 5,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 48,
+      "outplane": 48
+    },
+    {
+      "layer_idx": 6,
+      "wbit": 2,
+      "abit": 2,
+      "wbit_index": 0,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 48,
+      "outplane": 64
+    },
+    {
+      "layer_idx": 7,
+      "wbit": 3,
+      "abit": 2,
+      "wbit_index": 1,
+      "abit_index": 0,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 3,
+      "inplane": 64,
+      "outplane": 64
+    },
+    {
+      "layer_idx": 8,
+      "wbit": 4,
+      "abit": 3,
+      "wbit_index": 2,
+      "abit_index": 1,
+      "search_wbits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "search_abits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "kernel_size": 1,
+      "inplane": 64,
+      "outplane": 4
+    }
+  ],
+  "n_layers": 9
+}

@@ -18,3 +18,9 @@ hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.gen/
 hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.runs/
 hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.ip_user_files/
 hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.sim/
+
+# Local tool scratch and HLS run markers
+.Xil/
+dfx_runtime.txt
+.hls.failed
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.srcs/utils_*/

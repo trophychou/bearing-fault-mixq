@@ -1,0 +1,1244 @@
+{
+  "seed": 2026,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "rule": "file-level; same .mat windows in one split; stratified by class; loads balanced within class",
+  "n_files": 153,
+  "files": {
+    "100.mat": {
+      "split": "test",
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_id": 3,
+      "category": "normal"
+    },
+    "105.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "106.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "107.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "108.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "109.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "110.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "111.mat": {
+      "split": "test",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "112.mat": {
+      "split": "test",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "118.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "119.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "120.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "121.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "122.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "123.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "124.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "125.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "130.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "131.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "132.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "133.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "135.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "136.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "137.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "138.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "144.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "145.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "146.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "147.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "148.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "149.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "150.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "151.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "156.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "158.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "159.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "160.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "161.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "162.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "163.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "164.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "169.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "170.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "171.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "172.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "174.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "175.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "176.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "177.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "185.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "186.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "187.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "188.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "189.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "190.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "191.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "192.mat": {
+      "split": "test",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "197.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "198.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "199.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "200.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "201.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "202.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "203.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "204.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "209.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "210.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "211.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "212.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "213.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "214.mat": {
+      "split": "test",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "215.mat": {
+      "split": "test",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "217.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "222.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "223.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "224.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "225.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "226.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "227.mat": {
+      "split": "val",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "228.mat": {
+      "split": "test",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "229.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "234.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "235.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "236.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "237.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "238.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "239.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "240.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "241.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "246.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "247.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "248.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "249.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "250.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "251.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "252.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "253.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "258.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_DE"
+    },
+    "259.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_DE"
+    },
+    "260.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_DE"
+    },
+    "261.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_DE"
+    },
+    "262.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "48k_DE"
+    },
+    "263.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "48k_DE"
+    },
+    "264.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "48k_DE"
+    },
+    "265.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "48k_DE"
+    },
+    "270.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "271.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "272.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "273.mat": {
+      "split": "test",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "274.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "275.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "276.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "277.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "278.mat": {
+      "split": "val",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "279.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "280.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "281.mat": {
+      "split": "train",
+      "class_id": 1,
+      "class_name": "IR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "282.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "283.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "284.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "285.mat": {
+      "split": "test",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "286.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "287.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "288.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "289.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "290.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "291.mat": {
+      "split": "test",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "292.mat": {
+      "split": "test",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "293.mat": {
+      "split": "train",
+      "class_id": 3,
+      "class_name": "B",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "294.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "295.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "296.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "297.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "298.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "299.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "300.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "301.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "302.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "305.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "306.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "307.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "309.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "310.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "311.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "312.mat": {
+      "split": "test",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "313.mat": {
+      "split": "val",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "315.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 0,
+      "category": "12k_FE"
+    },
+    "316.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 1,
+      "category": "12k_FE"
+    },
+    "317.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 2,
+      "category": "12k_FE"
+    },
+    "318.mat": {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "OR",
+      "load_id": 3,
+      "category": "12k_FE"
+    },
+    "97.mat": {
+      "split": "train",
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_id": 0,
+      "category": "normal"
+    },
+    "98.mat": {
+      "split": "train",
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_id": 1,
+      "category": "normal"
+    },
+    "99.mat": {
+      "split": "val",
+      "class_id": 0,
+      "class_name": "Normal",
+      "load_id": 2,
+      "category": "normal"
+    }
+  },
+  "splits": {
+    "train": [
+      "105.mat",
+      "106.mat",
+      "107.mat",
+      "109.mat",
+      "110.mat",
+      "119.mat",
+      "120.mat",
+      "121.mat",
+      "122.mat",
+      "123.mat",
+      "131.mat",
+      "132.mat",
+      "133.mat",
+      "135.mat",
+      "136.mat",
+      "138.mat",
+      "144.mat",
+      "145.mat",
+      "147.mat",
+      "149.mat",
+      "151.mat",
+      "156.mat",
+      "158.mat",
+      "159.mat",
+      "169.mat",
+      "172.mat",
+      "174.mat",
+      "176.mat",
+      "177.mat",
+      "187.mat",
+      "188.mat",
+      "189.mat",
+      "190.mat",
+      "191.mat",
+      "197.mat",
+      "198.mat",
+      "199.mat",
+      "200.mat",
+      "201.mat",
+      "202.mat",
+      "203.mat",
+      "204.mat",
+      "209.mat",
+      "210.mat",
+      "211.mat",
+      "212.mat",
+      "213.mat",
+      "217.mat",
+      "222.mat",
+      "223.mat",
+      "224.mat",
+      "225.mat",
+      "226.mat",
+      "229.mat",
+      "234.mat",
+      "236.mat",
+      "237.mat",
+      "238.mat",
+      "241.mat",
+      "246.mat",
+      "247.mat",
+      "248.mat",
+      "249.mat",
+      "250.mat",
+      "252.mat",
+      "253.mat",
+      "258.mat",
+      "259.mat",
+      "261.mat",
+      "263.mat",
+      "264.mat",
+      "271.mat",
+      "272.mat",
+      "274.mat",
+      "275.mat",
+      "276.mat",
+      "277.mat",
+      "279.mat",
+      "280.mat",
+      "281.mat",
+      "282.mat",
+      "283.mat",
+      "284.mat",
+      "286.mat",
+      "287.mat",
+      "288.mat",
+      "289.mat",
+      "290.mat",
+      "293.mat",
+      "294.mat",
+      "295.mat",
+      "296.mat",
+      "298.mat",
+      "299.mat",
+      "300.mat",
+      "305.mat",
+      "306.mat",
+      "307.mat",
+      "310.mat",
+      "311.mat",
+      "315.mat",
+      "316.mat",
+      "317.mat",
+      "318.mat",
+      "97.mat",
+      "98.mat"
+    ],
+    "val": [
+      "108.mat",
+      "118.mat",
+      "124.mat",
+      "125.mat",
+      "146.mat",
+      "148.mat",
+      "160.mat",
+      "163.mat",
+      "170.mat",
+      "171.mat",
+      "175.mat",
+      "185.mat",
+      "186.mat",
+      "227.mat",
+      "239.mat",
+      "240.mat",
+      "251.mat",
+      "265.mat",
+      "270.mat",
+      "278.mat",
+      "297.mat",
+      "302.mat",
+      "309.mat",
+      "313.mat",
+      "99.mat"
+    ],
+    "test": [
+      "100.mat",
+      "111.mat",
+      "112.mat",
+      "130.mat",
+      "137.mat",
+      "150.mat",
+      "161.mat",
+      "162.mat",
+      "164.mat",
+      "192.mat",
+      "214.mat",
+      "215.mat",
+      "228.mat",
+      "235.mat",
+      "260.mat",
+      "262.mat",
+      "273.mat",
+      "285.mat",
+      "291.mat",
+      "292.mat",
+      "301.mat",
+      "312.mat"
+    ]
+  }
+}
