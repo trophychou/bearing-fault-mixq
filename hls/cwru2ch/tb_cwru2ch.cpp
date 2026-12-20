@@ -52,6 +52,7 @@ int main(int argc, char **argv) {
         my_ap_axis beat;
         beat.data = 0;
         beat.keep = 0xff;
+        beat.strb = 0xff;
         beat.last = (i == total_in - 1) ? 1 : 0;
         for (unsigned b = 0; b < 8; ++b) {
             beat.data((int)(8 * b + 7), (int)(8 * b)) = buf[(size_t)i * 8 + b];

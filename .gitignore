@@ -8,3 +8,13 @@ data/raw/CWRU/**/*.mat
 
 # Vitis Unified IDE workspace (build outputs are large and regenerable)
 hls/vitis_ws/
+
+# Board OS image (large binary, not stored in Git)
+board/*.img.xz
+
+# Vivado build outputs (regenerable; project source .xpr/.xsa/.srcs are tracked)
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.cache/
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.gen/
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.runs/
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.ip_user_files/
+hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.sim/

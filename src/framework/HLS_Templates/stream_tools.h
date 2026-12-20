@@ -1,22 +1,21 @@
 #pragma once
 
 #include <ap_int.h>
+#include <ap_axi_sdata.h>
 #include <hls_stream.h>
 using namespace hls;
 using namespace std;
 
-// axi data
-struct my_ap_axis {
-    ap_uint<64> data;
-    ap_uint<1> last;
-    ap_uint<8> keep;
-};
+// AXI4-Stream data: using ap_axiu makes Vitis HLS infer the
+// TDATA (64-bit) plus TKEEP/TSTRB/TLAST sideband signals.
+typedef ap_axiu<64, 0, 0, 0> my_ap_axis;
 
 template <unsigned NumLines>
 void AddLast(stream<ap_uint<64> > &in, stream<my_ap_axis> &out,
              const unsigned reps = 1) {
     my_ap_axis temp;
     temp.keep = 0xff;
+    temp.strb = 0xff;
 
     for (unsigned i = 0; i < reps * NumLines - 1; i++) {
 #pragma HLS pipeline
