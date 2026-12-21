@@ -1,6 +1,5 @@
 import numpy as np
 import math
-import os
 import pathlib
 from threading import Thread
 from dsp_eff_search import DSP_Config_Search
@@ -259,8 +258,8 @@ class Pipeline_Allocation:
 			conv, Packing, DW, simd_aval, pe_aval = resolve_packing(conv_org, self.DSP_Explorer, Last=Last)
 			conv.cycle = self.cycle
 
-			# try to use LUT-based opt first (can be disabled for resource-constrained targets)
-			if os.environ.get('MIXQ_DISABLE_LUT', '0') != '1' and (conv.abit <= 4) and (conv.wbit <= 4):
+			# try to use LUT-based opt first
+			if (conv.abit <= 4) and (conv.wbit <= 4):
 				print(f'Try to implement LUT-based operators in layer {layer_idx}.')
 				self.Search_Layer(layer_idx, conv, Packing, simd_aval, pe_aval, DW, LUT=True, Last=Last)
 				print(f'Layer {layer_idx} finished (LUT)!')
@@ -320,4 +319,3 @@ class Pipeline_Allocation:
 		print(bram_const, lut_const, dsp_const)
 
 		return best_Lat, Packing_list, DW_list, SIMD_list, PE_list, ACTP_list, KPF_list, LUT_list
-

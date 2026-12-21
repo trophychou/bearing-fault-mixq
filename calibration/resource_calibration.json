@@ -1,44 +1,44 @@
 {
   "schema": "mixq_resource_calibration_v1",
-  "generated_at": "2026-12-21T20:43:24",
+  "generated_at": "2026-12-21T22:00:24",
   "policy": "factor = max(1, max_cases(actual/predicted_sum)) (validation p95 stored for diagnostics only), then multiplied by (1 + margin=0.0200)",
   "margin": 0.02,
   "cases_file": "D:\\DSH\\FPGAproject\\calibration\\calibration_cases.json",
-  "validation_file": null,
+  "validation_file": "D:\\DSH\\FPGAproject\\runs\\predictors_augmented\\retrain_report.json",
   "factors": {
     "DSP": 1.0235452397569635,
-    "LUT": 1.251209078643173,
+    "LUT": 1.4932785622593068,
     "BRAM": 1.5035729958066395,
     "FF": 1.02
   },
   "sources": {
     "DSP": {
       "max_case_ratio": 1.003475725251925,
-      "validation_p95_ratio": 1.0,
+      "validation_p95_ratio": 1.6944320634204266,
       "validation_used_in_factor": false,
       "margin": 0.02,
-      "n_cases": 3
+      "n_cases": 4
     },
     "LUT": {
-      "max_case_ratio": 1.2266755672972285,
-      "validation_p95_ratio": 1.0,
+      "max_case_ratio": 1.4639985904503008,
+      "validation_p95_ratio": 1.6266778003387596,
       "validation_used_in_factor": false,
       "margin": 0.02,
-      "n_cases": 3
+      "n_cases": 4
     },
     "BRAM": {
       "max_case_ratio": 1.4740911723594505,
-      "validation_p95_ratio": 1.0,
+      "validation_p95_ratio": 3.441013218431244,
       "validation_used_in_factor": false,
       "margin": 0.02,
-      "n_cases": 3
+      "n_cases": 4
     },
     "FF": {
-      "max_case_ratio": 0.6884704728945579,
-      "validation_p95_ratio": 1.0,
+      "max_case_ratio": 0.8606876412225334,
+      "validation_p95_ratio": 1.8257180286351848,
       "validation_used_in_factor": false,
       "margin": 0.02,
-      "n_cases": 3
+      "n_cases": 4
     }
   },
   "notes": [

@@ -3,9 +3,8 @@
 Used to calibrate the generic periphery/interface reserve from existing full
 accelerator synthesis reports.  The layer selections are read from the saved
 model_param.pkl (the same object Generate_HLS_DP.py saves after DP).  By
-default all layers are treated as DSP implementations (matching the project's
-MIXQ_DISABLE_LUT=1 runs); pass --allow-lut to infer LUT=True from the saved
-models when available.
+default all layers are treated as DSP implementations; pass --allow-lut to
+infer LUT=True from the saved models when available.
 """
 from __future__ import annotations
 

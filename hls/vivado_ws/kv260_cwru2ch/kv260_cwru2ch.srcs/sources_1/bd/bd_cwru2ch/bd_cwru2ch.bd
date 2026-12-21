@@ -1552,7 +1552,7 @@
       },
       "cwru2ch_0": {
         "vlnv": "xilinx.com:hls:cwru2ch:1.0",
-        "ip_revision": "2114925698",
+        "ip_revision": "2114927296",
         "xci_name": "bd_cwru2ch_cwru2ch_0_1",
         "xci_path": "ip\\bd_cwru2ch_cwru2ch_0_1\\bd_cwru2ch_cwru2ch_0_1.xci",
         "inst_hier_path": "cwru2ch_0",

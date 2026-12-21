@@ -102,6 +102,40 @@
         "BRAM": 1.1349571008127177,
         "FF": 0.5814781293820503
       }
+    },
+    {
+      "name": "FW_20261221",
+      "report": "D:\\DSH\\FPGAproject\\calibration\\reports\\FW_20261221_csynth.rpt",
+      "plan": "D:\\DSH\\FPGAproject\\calibration\\plans\\FW_20261221.json",
+      "actual": {
+        "DSP": 42.0,
+        "LUT": 80940.0,
+        "BRAM": 129.0,
+        "FF": 62115.0
+      },
+      "predicted_sum": {
+        "DSP": 43.85091578960419,
+        "LUT": 55286.9384765625,
+        "BRAM": 151.3439028263092,
+        "FF": 72169.0390625
+      },
+      "plan_estimated_after_calibration": {
+        "DSP": 44.88339611543284,
+        "LUT": 69175.51935226156,
+        "BRAM": 227.55660536962267,
+        "FF": 73612.41984375
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.221,
+        "Uncertainty": 2.7
+      },
+      "ratio_actual_over_pred": {
+        "DSP": 0.9577907152843775,
+        "LUT": 1.4639985904503008,
+        "BRAM": 0.8523633763300505,
+        "FF": 0.8606876412225334
+      }
     }
   ]
 }

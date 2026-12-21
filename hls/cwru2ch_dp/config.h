@@ -1,6 +1,6 @@
 /********************************************************************************
 * Filename: config.h
-* Date: $Sun Dec 20 19:27:29 2026
+* Date: $Mon Dec 21 22:09:34 2026
 * Description: configuration file for the generated accelerator
 ********************************************************************************/
 
@@ -19,9 +19,9 @@
 #define CONV_0_BIAS_BIT 22
 #define CONV_0_OUT_BIT 2
 #define CONV_0_SIMD 1
-#define CONV_0_PE 4
+#define CONV_0_PE 1
 #define CONV_0_L_SHIFT 8
-#define CONV_0_ACTP 4
+#define CONV_0_ACTP 1
 #define CONV_0_Kp 3
 #define CONV_0_Np 2
 #define CONV_0_GUARD_BIT 3
@@ -38,7 +38,7 @@
 #define CONV_1_INC_BIT 10
 #define CONV_1_BIAS_BIT 14
 #define CONV_1_OUT_BIT 2
-#define CONV_1_SIMD 16
+#define CONV_1_SIMD 8
 #define CONV_1_PE 1
 #define CONV_1_L_SHIFT 8
 #define CONV_1_ACTP 1
@@ -58,8 +58,8 @@
 #define CONV_2_INC_BIT 10
 #define CONV_2_BIAS_BIT 15
 #define CONV_2_OUT_BIT 2
-#define CONV_2_SIMD 16
-#define CONV_2_PE 1
+#define CONV_2_SIMD 4
+#define CONV_2_PE 2
 #define CONV_2_L_SHIFT 8
 #define CONV_2_ACTP 1
 #define CONV_2_Kp 3
@@ -78,7 +78,7 @@
 #define CONV_3_INC_BIT 9
 #define CONV_3_BIAS_BIT 13
 #define CONV_3_OUT_BIT 2
-#define CONV_3_SIMD 8
+#define CONV_3_SIMD 4
 #define CONV_3_PE 1
 #define CONV_3_L_SHIFT 8
 #define CONV_3_ACTP 1
@@ -98,7 +98,7 @@
 #define CONV_4_INC_BIT 9
 #define CONV_4_BIAS_BIT 15
 #define CONV_4_OUT_BIT 2
-#define CONV_4_SIMD 8
+#define CONV_4_SIMD 4
 #define CONV_4_PE 1
 #define CONV_4_L_SHIFT 8
 #define CONV_4_ACTP 1
@@ -118,8 +118,8 @@
 #define CONV_5_INC_BIT 9
 #define CONV_5_BIAS_BIT 14
 #define CONV_5_OUT_BIT 2
-#define CONV_5_SIMD 4
-#define CONV_5_PE 3
+#define CONV_5_SIMD 3
+#define CONV_5_PE 2
 #define CONV_5_L_SHIFT 8
 #define CONV_5_ACTP 1
 #define CONV_5_Kp 3
@@ -138,7 +138,7 @@
 #define CONV_6_INC_BIT 9
 #define CONV_6_BIAS_BIT 14
 #define CONV_6_OUT_BIT 2
-#define CONV_6_SIMD 12
+#define CONV_6_SIMD 4
 #define CONV_6_PE 1
 #define CONV_6_L_SHIFT 8
 #define CONV_6_ACTP 1
@@ -158,8 +158,8 @@
 #define CONV_7_INC_BIT 9
 #define CONV_7_BIAS_BIT 15
 #define CONV_7_OUT_BIT 3
-#define CONV_7_SIMD 16
-#define CONV_7_PE 1
+#define CONV_7_SIMD 4
+#define CONV_7_PE 2
 #define CONV_7_L_SHIFT 8
 #define CONV_7_ACTP 1
 #define CONV_7_Kp 3

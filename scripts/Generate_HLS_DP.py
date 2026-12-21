@@ -175,9 +175,11 @@ if __name__ == '__main__':
     parser.add_argument('--pred-path',
                         default=os.path.join(ROOT, 'runs', 'predictors_augmented'),
                         help='predictor directory (default: augmented project predictors)')
-    parser.add_argument('--dsp-max', type=int, default=800)
-    parser.add_argument('--lut-max', type=int, default=90000)
-    parser.add_argument('--bram-max', type=int, default=220)
+    # Defaults match the paper framework's Generate_HLS_DP.py main entry
+    # (DSP 360 / LUT 70000 / BRAM 440, steps 20/2000/10).
+    parser.add_argument('--dsp-max', type=int, default=360)
+    parser.add_argument('--lut-max', type=int, default=70000)
+    parser.add_argument('--bram-max', type=int, default=440)
     parser.add_argument('--dsp-step', type=int, default=20)
     parser.add_argument('--lut-step', type=int, default=2000)
     parser.add_argument('--bram-step', type=int, default=10)
@@ -236,15 +238,40 @@ if __name__ == '__main__':
             print(f"[calibration] factors={factors} from {calibration_path}")
     raw_budgets = {"DSP": int(opt.dsp_max), "LUT": int(opt.lut_max),
                    "BRAM": int(opt.bram_max)}
-    eff_dsp = max(1, int(opt.dsp_max / factors["DSP"]))
-    eff_lut = max(1, int(opt.lut_max / factors["LUT"]))
-    eff_bram = max(1, int(opt.bram_max / factors["BRAM"]))
+    def _step_budget(raw_budget, factor, step):
+        """Round DOWN to the DP grid (the framework uses ceil(max/step))."""
+        budget = int(raw_budget / factor)
+        return max(step, (budget // step) * step)
+
+    eff_dsp = _step_budget(opt.dsp_max, factors["DSP"], opt.dsp_step)
+    eff_lut = _step_budget(opt.lut_max, factors["LUT"], opt.lut_step)
+    eff_bram = _step_budget(opt.bram_max, factors["BRAM"], opt.bram_step)
     print(f"[calibration] effective DP budgets DSP={eff_dsp} LUT={eff_lut} BRAM={eff_bram}")
-    model_opt, Lat, plan = gen_opts_DP(
-        model_param, eff_dsp, eff_lut, eff_bram,
-        opt.dsp_step, opt.lut_step, opt.bram_step, pred_path,
-        thread_num=opt.threads, cycle=opt.cycle,
-        raw_budgets=raw_budgets, calibration_data=cal_data)
+    # DP rounds each layer's predicted resources to its state grid; the sum of
+    # rounded per-layer values can differ slightly from the summed raw
+    # predictions checked here.  If the calibrated estimate exceeds a raw
+    # budget, reduce that effective budget by one DP step and rerun the same
+    # framework DP.  This is generic budget reservation, not a per-design patch.
+    for _attempt in range(4):
+        model_opt, Lat, plan = gen_opts_DP(
+            model_param, eff_dsp, eff_lut, eff_bram,
+            opt.dsp_step, opt.lut_step, opt.bram_step, pred_path,
+            thread_num=opt.threads, cycle=opt.cycle,
+            raw_budgets=raw_budgets, calibration_data=cal_data)
+        excess = [k for k in ("DSP", "LUT", "BRAM")
+                  if plan["estimated_after_calibration"].get(k, 0.0) > raw_budgets[k] + 1e-6]
+        if not excess:
+            break
+        print(f"[calibration] calibrated estimate {plan['estimated_after_calibration']} "
+              f"exceeds raw budgets {raw_budgets} for {excess}; tightening one DP step")
+        if "DSP" in excess:
+            eff_dsp = max(opt.dsp_step, eff_dsp - opt.dsp_step)
+        if "LUT" in excess:
+            eff_lut = max(opt.lut_step, eff_lut - opt.lut_step)
+        if "BRAM" in excess:
+            eff_bram = max(opt.bram_step, eff_bram - opt.bram_step)
+    else:
+        raise SystemExit("[calibration] unable to satisfy calibrated raw budgets")
 
     gh.validate_model_opt(model_opt)
     torch.save(model_param, dir_output + 'model_param.pkl')

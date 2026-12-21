@@ -67,24 +67,40 @@ The val split (1007 windows) is 100% for the same checkpoint.
 ## Full framework DP → HLS
 
 ```powershell
-$env:MIXQ_DISABLE_LUT='1'
-.\.venv\Scripts\python.exe scripts\Generate_HLS_DP.py --weight runs\fixed_mixq\best_fixed.pth --dsp-max 300 --lut-max 35000 --bram-max 160 --out hls\cwru2ch_dp
+.\.venv\Scripts\python.exe scripts\Generate_HLS_DP.py --weight runs\fixed_mixq\best_fixed.pth --out hls\cwru2ch_dp
 ```
 
-The final DP allocation is `Best Node [8][13][10][5]`, estimated latency **10752 cycles**.
-The selected per-layer configuration (SIMD / PE / ACTP / KPF) is:
+The DP entry now uses the paper framework's default budget settings
+(DSP 360 / LUT 70,000 / BRAM 440; steps 20 / 2,000 / 10; 8 threads; 4 ns DP cycle)
+with LUT-based low-bit candidates enabled for every eligible layer, exactly as
+in the framework's `Generate_HLS_DP.py`.  The project's trained predictor set
+(`runs/predictors_augmented`) and periphery calibration factor are applied only
+as a budget reservation before the same framework 3-D DP; the 2-channel input
+interface adaptation (`inpe=opt.conv.ich` at DP layer 0) and legal weight clamp
+are retained.
 
-| Layer | SIMD | PE | ACTP | KPF |
-|---|---:|---:|---:|---:|
-| conv0 | 1 | 4 | 4 | 3 |
-| conv1 | 16 | 1 | 1 | 1 |
-| conv2 | 16 | 1 | 1 | 1 |
-| conv3 | 8 | 1 | 1 | 3 |
-| conv4 | 8 | 1 | 1 | 1 |
-| conv5 | 4 | 3 | 1 | 1 |
-| conv6 | 12 | 1 | 1 | 1 |
-| conv7 | 16 | 1 | 1 | 1 |
-| conv8 | 1 | 2 | 2 | 1 |
+Current full-framework DP result (`hls/cwru2ch_dp/`): `Best Node [8][12][22][2]`,
+estimated latency **21,504 cycles**. The selected per-layer configuration is:
+
+| Layer | Packing | LUT-based | SIMD | PE | ACTP | KPF |
+|---|---|---:|---:|---:|---:|---:|
+| conv0 | FP | no | 1 | 1 | 1 | 3 |
+| conv1 | FP | no | 8 | 1 | 1 | 1 |
+| conv2 | FP | yes | 4 | 2 | 1 | 1 |
+| conv3 | FP | yes | 4 | 1 | 1 | 3 |
+| conv4 | FP | no | 4 | 1 | 1 | 1 |
+| conv5 | FP | no | 3 | 2 | 1 | 1 |
+| conv6 | FP | yes | 4 | 1 | 1 | 1 |
+| conv7 | FP | yes | 4 | 2 | 1 | 1 |
+| conv8 | KP | yes | 1 | 2 | 2 | 1 |
+
+Raw per-layer prediction sums: DSP 33.78 / LUT 46,082.74 / BRAM 116.09 /
+FF 54,319.66; with calibration factors: DSP 34.58 / LUT 68,814.36 /
+BRAM 174.55 / FF 55,406.05 (within the framework's 360 / 70,000 / 440 budget).
+For this run the calibrated reservation reduced the DP search budgets to
+DSP 340 / LUT 44,000 / BRAM 290; the DP algorithm and latency objective were
+not changed.
+The complete plan is saved in `hls/cwru2ch_dp/dp_resource_plan.json`.
 
 The fixed model uses per-layer weight/activation bits from `arch.json`, with the first conv input 8-bit and the 1×1 classification head output 32-bit. The head is padded to the framework's required 64-bit AddLast stream requirement via PE=2, Kp=1.
 
@@ -96,8 +112,8 @@ The original framework predictor was trained mostly on large feature-map configu
 - `scripts/predictor_coverage.py` audits the training cells and draws random configurations for uncovered (layer shape, family, latency) cells using the framework's own sampling APIs.
 - `scripts/run_predictor_samples.py` + `scripts/hls_report.py` generate and synthesize single-layer samples for the missing cells and parse the Vitis HLS reports.
 - `scripts/train_predictors_coverage.py` merges the original 5,000 samples with the 60 new small-map samples and writes the retrained predictors to `runs/predictors_augmented/` (with FF included as an extra reporting target, and cell-holdout diagnostics). A summary is in `runs/predictors_augmented/retrain_report.json`.
-- `scripts/resource_calibration.py` fits whole-design budget factors from the complete-design synthesis ratios stored in `calibration/calibration_cases.json` (H/G/E cases); a default 2% margin covers DP step rounding and unseen configurations. Output: `calibration/resource_calibration.json`.
-- `scripts/Generate_HLS_DP.py` now defaults to `runs/predictors_augmented` and `calibration/resource_calibration.json`; it reduces the DP budgets by the calibrated factors and writes `dp_resource_plan.json` in the HLS output directory. `Pipeline_DP.py` itself (3-D LUT/DSP/BRAM DP and latency objective) is unchanged.
+- `scripts/resource_calibration.py` fits whole-design budget factors from the complete-design synthesis ratios stored in `calibration/calibration_cases.json` (H/G/E plus the mixed-LUT FW_20261221 case); a default 2% margin covers DP step rounding and unseen configurations. Output: `calibration/resource_calibration.json`.
+- `scripts/Generate_HLS_DP.py` now defaults to `runs/predictors_augmented` and `calibration/resource_calibration.json`; it reduces the DP budgets by the calibrated factors and writes `dp_resource_plan.json` in the HLS output directory. `Pipeline_DP.py` itself (3-D LUT/DSP/BRAM DP and latency objective) is unchanged apart from the documented 2-channel input interface adaptation at DP layer 0 (`inpe=opt.conv.ich`).
 - `scripts/evaluate_design_plan.py` reconstructs and evaluates the plan for any existing `model_param.pkl`.
 
 Reproduce the predictor augmentation and calibration:
@@ -113,11 +129,22 @@ Reproduce the predictor augmentation and calibration:
 .\.venv\Scripts\python.exe scripts\resource_calibration.py fit
 ```
 
-The existing `hls/cwru2ch_dp/` directory and the Synthesis/implementation results table below are the previously synthesized and verified H design (`Best Node [8][13][10][5]`). With the retrained predictors and the calibrated budgets, the default DP run now selects a different faster candidate (`Best Node [8][13][35][8]`, latency 9,216 cycles; raw prediction DSP 144.6 / LUT 70,762.6 / BRAM 116.6 / FF 93,677.5; after calibration DSP 148.0 / LUT 88,538.8 / BRAM 175.3 / FF 95,551.0). That new candidate has **not** been re-synthesized or deployed yet, so the verified H artifacts are intentionally left unchanged until a fresh synthesis/implementation and board check are done.
+The previously synthesized and verified H design (`Best Node [8][13][10][5]`)
+is archived at `D:\AITemp\sess_5dd4ece2\verified_H_artifacts_20261221\` (HLS files,
+bitstream, XSA and offline package). After restoring the framework's default DP
+budgets and applying the augmented/calibrated predictors, the current candidate
+in `hls/cwru2ch_dp/` has been synthesized and checked (2026-12-21):
+
+- Vitis HLS 2025.2 reports 82 BRAM_18K, 32 DSP, 36,532 FF, 53,008 LUT, 0 URAM
+  at the 10 ns target clock (estimated 7.167 ns, i.e. 139.52 MHz, 2.70 ns
+  uncertainty).  This is inside the framework's 360 DSP / 70,000 LUT / 440 BRAM
+  budgets.
+- C simulation against `expected_beats.bin`: 256/256 beats, 32 frames, 0 mismatches.
+- C/RTL co-simulation on the current RTL: PASS, 8/8 beats for 1 frame.
 
 ## Synthesis / implementation results
 
-Vitis HLS 2025.2 (xck26-sfvc784-2LV-c, 100 MHz) for the final `hls/cwru2ch_dp`:
+Vitis HLS 2025.2 (xck26-sfvc784-2LV-c, 100 MHz) for the archived verified H design:
 
 - CSynth estimate: 139 BRAM, 139 DSP, 70,420 FF, 79,297 LUT; estimated Fmax ≈137 MHz (7.296 ns).
 - Vivado 2025.2 implementation of `bd_cwru2ch_wrapper`:
@@ -127,17 +154,32 @@ Vitis HLS 2025.2 (xck26-sfvc784-2LV-c, 100 MHz) for the final `hls/cwru2ch_dp`:
   - DSP 139 / 1,248 (11.14%)
   - Timing met: WNS +3.055 ns (setup), WHS +0.009 ns (hold), 0 failing endpoints.
 
-Outputs:
+Current candidate (`hls/cwru2ch_dp/`, calibrated-predictor DP with framework-default budgets,
+synth workdir `D:\AITemp\sess_5dd4ece2\csynth_calibrated_20261221`):
+
+- CSynth: 82 BRAM, 32 DSP, 36,532 FF, 53,008 LUT, 0 URAM; estimated Fmax ≈139.52 MHz (7.167 ns).
+- This candidate fits the framework's 360 DSP / 70,000 LUT / 440 BRAM budgets.
+- C simulation against `expected_beats.bin`: 256/256 beats, 32 frames, 0 mismatches.
+- C/RTL co-simulation on current RTL: PASS, 8/8 beats for 1 frame.
+- Vivado 2025.2 implementation of current candidate (`bd_cwru2ch_wrapper`):
+  - CLB LUTs 21,183 / 117,120 (18.09%)
+  - FF 23,705 / 234,240 (10.12%)
+  - Block RAM Tile 39 / 144 (27.08%)
+  - DSP 32 / 1,248 (2.56%)
+  - Routed timing met: WNS +3.175 ns (setup), WHS +0.010 ns (hold), 0 failing endpoints.
+
+Current outputs:
 - Bitstream: `hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.runs/impl_1/bd_cwru2ch_wrapper.bit`
 - XSA: `hls/vivado_ws/kv260_cwru2ch/kv260_cwru2ch.xsa`
-- Offline boot package: `board/cwru2ch_offline_pkg_H.zip` (also at `D:\AITemp\sess_5dd4ece2\offline_pkg_H\cwru2ch_offline_pkg_H.zip`)
+- Offline boot package: `board/cwru2ch_offline_pkg_calibrated_20261221.zip` (archive at `D:\AITemp\sess_5dd4ece2\offline_pkg_calibrated_20261221\`)
+- Archived verified H design: `D:\AITemp\sess_5dd4ece2\verified_H_artifacts_20261221\`
 
 ## Functional verification
 
 - Python fixed model on the exported weight format matches the fixed-point reference emulation on all splits (100% agreement).
 - The 32-window test vectors in `D:\AITemp\sess_5dd4ece2\verify_dp\` reproduce the quantized model with 32/32 class predictions.
-- Vitis HLS C simulation of `hls/cwru2ch_dp` against `expected_beats.bin`: 256/256 beats match (32 frames).
-- C/RTL co-simulation (XSIM) on the generated RTL: PASS, 8/8 beats matched for 1 frame (the 32-frame regression is covered by the C simulation above).
+- Vitis HLS C simulation of `hls/cwru2ch_dp` against `expected_beats.bin`: 256/256 beats match (32 frames), 0 mismatches.
+- C/RTL co-simulation (XSIM) on the current generated RTL: PASS, 8/8 beats matched for 1 frame (the 32-frame regression is covered by the C simulation above).
 
 ## Board deployment (KV260, Ubuntu 24.04)
 
