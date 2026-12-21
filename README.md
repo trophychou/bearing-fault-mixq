@@ -92,11 +92,11 @@ The fixed model uses per-layer weight/activation bits from `arch.json`, with the
 
 The original framework predictor was trained mostly on large feature-map configurations. Auditing the framework training set for this model's small feature maps found almost no samples for the relevant (shape, packing, bit-width, target-latency) cells, and the per-layer prediction also does not include global periphery (inter-layer FIFOs, max-pool, head, top-level glue). The fix stays inside this project and does not change the framework's supernet search, fixed-bit retraining, 3-D DP objective, or HLS template logic:
 
-- Brought the framework's Sampling scripts and `Dataset/6_OPT_5000/{BayesianRidge.py,MyDataLoader.py,data_s0_n5000.json}` into this project (the original framework directories were not modified).
+- Brought only the framework pieces needed here into this project: `src/framework/Sampling/{Sampling.py,Gen_Opt_Samples.py}` and `src/framework/Dataset/6_OPT_5000/{MyDataLoader.py,data_s0_n5000.json}` (the original framework directories were not modified).
 - `scripts/predictor_coverage.py` audits the training cells and draws random configurations for uncovered (layer shape, family, latency) cells using the framework's own sampling APIs.
 - `scripts/run_predictor_samples.py` + `scripts/hls_report.py` generate and synthesize single-layer samples for the missing cells and parse the Vitis HLS reports.
 - `scripts/train_predictors_coverage.py` merges the original 5,000 samples with the 60 new small-map samples and writes the retrained predictors to `runs/predictors_augmented/` (with FF included as an extra reporting target, and cell-holdout diagnostics). A summary is in `runs/predictors_augmented/retrain_report.json`.
-- `scripts/resource_calibration.py` fits whole-design budget factors from complete-design synthesis cases in `calibration/calibration_cases.json` (H/G/E reports and plans); a default 2% margin covers DP step rounding and unseen configurations. Output: `calibration/resource_calibration.json`.
+- `scripts/resource_calibration.py` fits whole-design budget factors from the complete-design synthesis ratios stored in `calibration/calibration_cases.json` (H/G/E cases); a default 2% margin covers DP step rounding and unseen configurations. Output: `calibration/resource_calibration.json`.
 - `scripts/Generate_HLS_DP.py` now defaults to `runs/predictors_augmented` and `calibration/resource_calibration.json`; it reduces the DP budgets by the calibrated factors and writes `dp_resource_plan.json` in the HLS output directory. `Pipeline_DP.py` itself (3-D LUT/DSP/BRAM DP and latency objective) is unchanged.
 - `scripts/evaluate_design_plan.py` reconstructs and evaluates the plan for any existing `model_param.pkl`.
 
@@ -104,12 +104,12 @@ Reproduce the predictor augmentation and calibration:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\predictor_coverage.py audit
-.\.venv\Scripts\python.exe scripts\predictor_coverage.py targets --count 1 `
-  --out runs\predictor_augmentation\targets_test.json
-.\.venv\Scripts\python.exe scripts\run_predictor_samples.py `
-  --targets runs\predictor_augmentation\targets_test.json --resume
+# optional: regenerate the 60-sample dataset under D:\AITemp (requires Vitis HLS)
+.\.venv\Scripts\python.exe scripts\predictor_coverage.py targets --count 1 --out D:\AITemp\predictor_augmentation\targets.json
+.\.venv\Scripts\python.exe scripts\run_predictor_samples.py --targets D:\AITemp\predictor_augmentation\targets.json --workdir D:\AITemp\predictor_augmentation --out D:\AITemp\predictor_augmentation\augmented_samples.json --resume
+# retrain from the committed augmented dataset
 .\.venv\Scripts\python.exe scripts\train_predictors_coverage.py `
-  --outdir runs\predictors_augmented
+  --augment runs\predictor_augmentation\augmented_samples.json --outdir runs\predictors_augmented
 .\.venv\Scripts\python.exe scripts\resource_calibration.py fit
 ```
 
