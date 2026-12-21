@@ -88,6 +88,33 @@ The selected per-layer configuration (SIMD / PE / ACTP / KPF) is:
 
 The fixed model uses per-layer weight/activation bits from `arch.json`, with the first conv input 8-bit and the 1×1 classification head output 32-bit. The head is padded to the framework's required 64-bit AddLast stream requirement via PE=2, Kp=1.
 
+### Project-local fix: predictor coverage and periphery calibration
+
+The original framework predictor was trained mostly on large feature-map configurations. Auditing the framework training set for this model's small feature maps found almost no samples for the relevant (shape, packing, bit-width, target-latency) cells, and the per-layer prediction also does not include global periphery (inter-layer FIFOs, max-pool, head, top-level glue). The fix stays inside this project and does not change the framework's supernet search, fixed-bit retraining, 3-D DP objective, or HLS template logic:
+
+- Brought the framework's Sampling scripts and `Dataset/6_OPT_5000/{BayesianRidge.py,MyDataLoader.py,data_s0_n5000.json}` into this project (the original framework directories were not modified).
+- `scripts/predictor_coverage.py` audits the training cells and draws random configurations for uncovered (layer shape, family, latency) cells using the framework's own sampling APIs.
+- `scripts/run_predictor_samples.py` + `scripts/hls_report.py` generate and synthesize single-layer samples for the missing cells and parse the Vitis HLS reports.
+- `scripts/train_predictors_coverage.py` merges the original 5,000 samples with the 60 new small-map samples and writes the retrained predictors to `runs/predictors_augmented/` (with FF included as an extra reporting target, and cell-holdout diagnostics). A summary is in `runs/predictors_augmented/retrain_report.json`.
+- `scripts/resource_calibration.py` fits whole-design budget factors from complete-design synthesis cases in `calibration/calibration_cases.json` (H/G/E reports and plans); a default 2% margin covers DP step rounding and unseen configurations. Output: `calibration/resource_calibration.json`.
+- `scripts/Generate_HLS_DP.py` now defaults to `runs/predictors_augmented` and `calibration/resource_calibration.json`; it reduces the DP budgets by the calibrated factors and writes `dp_resource_plan.json` in the HLS output directory. `Pipeline_DP.py` itself (3-D LUT/DSP/BRAM DP and latency objective) is unchanged.
+- `scripts/evaluate_design_plan.py` reconstructs and evaluates the plan for any existing `model_param.pkl`.
+
+Reproduce the predictor augmentation and calibration:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\predictor_coverage.py audit
+.\.venv\Scripts\python.exe scripts\predictor_coverage.py targets --count 1 `
+  --out runs\predictor_augmentation\targets_test.json
+.\.venv\Scripts\python.exe scripts\run_predictor_samples.py `
+  --targets runs\predictor_augmentation\targets_test.json --resume
+.\.venv\Scripts\python.exe scripts\train_predictors_coverage.py `
+  --outdir runs\predictors_augmented
+.\.venv\Scripts\python.exe scripts\resource_calibration.py fit
+```
+
+The existing `hls/cwru2ch_dp/` directory and the Synthesis/implementation results table below are the previously synthesized and verified H design (`Best Node [8][13][10][5]`). With the retrained predictors and the calibrated budgets, the default DP run now selects a different faster candidate (`Best Node [8][13][35][8]`, latency 9,216 cycles; raw prediction DSP 144.6 / LUT 70,762.6 / BRAM 116.6 / FF 93,677.5; after calibration DSP 148.0 / LUT 88,538.8 / BRAM 175.3 / FF 95,551.0). That new candidate has **not** been re-synthesized or deployed yet, so the verified H artifacts are intentionally left unchanged until a fresh synthesis/implementation and board check are done.
+
 ## Synthesis / implementation results
 
 Vitis HLS 2025.2 (xck26-sfvc784-2LV-c, 100 MHz) for the final `hls/cwru2ch_dp`:

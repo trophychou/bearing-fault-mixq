@@ -1,0 +1,270 @@
+{
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00045_L6_FP_0_0_lat10.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 4,
+      "irow": 4,
+      "ich": 48,
+      "och": 64,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 24,
+      "pe": 2,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 6,
+      "lshift": 8,
+      "incbit": 17,
+      "biasbit": 6
+    },
+    "_meta": {
+      "cell_id": "L6_FP_0_0_lat10.0",
+      "layer": 6,
+      "sample_name": "S00045_L6_FP_0_0_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 50,
+        "LUT": 20956,
+        "FF": 29213,
+        "BRAM": 16,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.288,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00045_L6_FP_0_0_lat10.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00046_L6_FP_0_1_lat4.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 4,
+      "irow": 4,
+      "ich": 48,
+      "och": 64,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 4,
+      "pe": 8,
+      "actp": 8,
+      "kpf": 3,
+      "in_pe": 48,
+      "lshift": 4,
+      "incbit": 2,
+      "biasbit": 9
+    },
+    "_meta": {
+      "cell_id": "L6_FP_0_1_lat4.0",
+      "layer": 6,
+      "sample_name": "S00046_L6_FP_0_1_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 0,
+        "LUT": 41030,
+        "FF": 36098,
+        "BRAM": 112,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.42,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00046_L6_FP_0_1_lat4.0_000\\vitis_hls.log",
+    "_recovered": true
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00047_L6_FP_0_1_lat10.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 4,
+      "irow": 4,
+      "ich": 48,
+      "och": 64,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 16,
+      "pe": 8,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 48,
+      "lshift": 4,
+      "incbit": 11,
+      "biasbit": 7
+    },
+    "_meta": {
+      "cell_id": "L6_FP_0_1_lat10.0",
+      "layer": 6,
+      "sample_name": "S00047_L6_FP_0_1_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 2,
+        "LUT": 50180,
+        "FF": 46713,
+        "BRAM": 39,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 6.986,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00047_L6_FP_0_1_lat10.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00048_L6_KP_0_0_lat4.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 4,
+      "irow": 4,
+      "ich": 48,
+      "och": 64,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 8,
+      "pe": 2,
+      "actp": 4,
+      "kpf": 3,
+      "in_pe": 16,
+      "lshift": 16,
+      "incbit": 14,
+      "biasbit": 18,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L6_KP_0_0_lat4.0",
+      "layer": 6,
+      "sample_name": "S00048_L6_KP_0_0_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 52,
+        "LUT": 33010,
+        "FF": 58729,
+        "BRAM": 30,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.576,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00048_L6_KP_0_0_lat4.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00049_L6_KP_0_0_lat10.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 4,
+      "irow": 4,
+      "ich": 48,
+      "och": 64,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 24,
+      "pe": 4,
+      "actp": 8,
+      "kpf": 1,
+      "in_pe": 48,
+      "lshift": 5,
+      "incbit": 11,
+      "biasbit": 6,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L6_KP_0_0_lat10.0",
+      "layer": 6,
+      "sample_name": "S00049_L6_KP_0_0_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 104,
+        "LUT": 52999,
+        "FF": 77793,
+        "BRAM": 28,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.004,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00049_L6_KP_0_0_lat10.0_000\\vitis_hls.log"
+  }
+}

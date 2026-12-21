@@ -1,0 +1,273 @@
+{
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00015_L2_FP_0_1_lat10.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 16,
+      "irow": 16,
+      "ich": 16,
+      "och": 32,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 16,
+      "pe": 2,
+      "actp": 1,
+      "kpf": 3,
+      "in_pe": 16,
+      "lshift": 4,
+      "incbit": 12,
+      "biasbit": 12
+    },
+    "_meta": {
+      "cell_id": "L2_FP_0_1_lat10.0",
+      "layer": 2,
+      "sample_name": "S00015_L2_FP_0_1_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 1,
+        "LUT": 55486,
+        "FF": 99708,
+        "BRAM": 36,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.076,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00015_L2_FP_0_1_lat10.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00016_L2_KP_0_0_lat4.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 16,
+      "irow": 16,
+      "ich": 16,
+      "och": 32,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 16,
+      "pe": 4,
+      "actp": 4,
+      "kpf": 1,
+      "in_pe": 2,
+      "lshift": 12,
+      "incbit": 15,
+      "biasbit": 10,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L2_KP_0_0_lat4.0",
+      "layer": 2,
+      "sample_name": "S00016_L2_KP_0_0_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 68,
+        "LUT": 40633,
+        "FF": 41347,
+        "BRAM": 16,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.576,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00016_L2_KP_0_0_lat4.0_000\\vitis_hls.log",
+    "_recovered": true
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00017_L2_KP_0_0_lat10.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 16,
+      "irow": 16,
+      "ich": 16,
+      "och": 32,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 1,
+      "pe": 4,
+      "actp": 4,
+      "kpf": 1,
+      "in_pe": 4,
+      "lshift": 14,
+      "incbit": 20,
+      "biasbit": 15,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L2_KP_0_0_lat10.0",
+      "layer": 2,
+      "sample_name": "S00017_L2_KP_0_0_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 8,
+        "LUT": 9382,
+        "FF": 4415,
+        "BRAM": 8,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 5.787,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00017_L2_KP_0_0_lat10.0_000\\vitis_hls.log",
+    "_recovered": true
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00018_L2_KP_0_1_lat4.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 16,
+      "irow": 16,
+      "ich": 16,
+      "och": 32,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 16,
+      "pe": 4,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 4,
+      "lshift": 15,
+      "incbit": 18,
+      "biasbit": 23,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L2_KP_0_1_lat4.0",
+      "layer": 2,
+      "sample_name": "S00018_L2_KP_0_1_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 2,
+        "LUT": 23686,
+        "FF": 13823,
+        "BRAM": 16,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.42,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00018_L2_KP_0_1_lat4.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00019_L2_KP_0_1_lat10.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 16,
+      "irow": 16,
+      "ich": 16,
+      "och": 32,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 8,
+      "pe": 4,
+      "actp": 8,
+      "kpf": 1,
+      "in_pe": 4,
+      "lshift": 13,
+      "incbit": 8,
+      "biasbit": 23,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L2_KP_0_1_lat10.0",
+      "layer": 2,
+      "sample_name": "S00019_L2_KP_0_1_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 7,
+        "LUT": 13233,
+        "FF": 5012,
+        "BRAM": 8,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 6.994,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00019_L2_KP_0_1_lat10.0_000\\vitis_hls.log"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "mixq_calibration_cases_v1",
+  "cases": [
+    {
+      "name": "H_final",
+      "report": "D:\\DSH\\FPGAproject\\calibration\\reports\\H_csynth.rpt",
+      "plan": "D:\\DSH\\FPGAproject\\calibration\\plans\\H.json",
+      "actual": {
+        "DSP": 139.0,
+        "LUT": 79297.0,
+        "BRAM": 139.0,
+        "FF": 70540.0
+      },
+      "predicted_sum": {
+        "DSP": 140.09748077392578,
+        "LUT": 70141.80859375,
+        "BRAM": 103.18478870391846,
+        "FF": 107667.890625
+      },
+      "plan_estimated_after_calibration": {
+        "DSP": 140.09748077392578,
+        "LUT": 70141.80859375,
+        "BRAM": 103.18478870391846,
+        "FF": 107667.890625
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.296,
+        "Uncertainty": 2.7
+      },
+      "ratio_actual_over_pred": {
+        "DSP": 0.9921663061472406,
+        "LUT": 1.1305240282479083,
+        "BRAM": 1.347097782007877,
+        "FF": 0.6551628307243992
+      }
+    },
+    {
+      "name": "G_trial",
+      "report": "D:\\DSH\\FPGAproject\\calibration\\reports\\G_csynth.rpt",
+      "plan": "D:\\DSH\\FPGAproject\\calibration\\plans\\G.json",
+      "actual": {
+        "DSP": 180.0,
+        "LUT": 91084.0,
+        "BRAM": 141.0,
+        "FF": 81155.0
+      },
+      "predicted_sum": {
+        "DSP": 180.03027153015137,
+        "LUT": 80255.3330078125,
+        "BRAM": 95.65215682983398,
+        "FF": 117877.2412109375
+      },
+      "plan_estimated_after_calibration": {
+        "DSP": 180.03027153015137,
+        "LUT": 80255.3330078125,
+        "BRAM": 95.65215682983398,
+        "FF": 117877.2412109375
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.296,
+        "Uncertainty": 2.7
+      },
+      "ratio_actual_over_pred": {
+        "DSP": 0.9998318531106237,
+        "LUT": 1.1349276937288812,
+        "BRAM": 1.4740911723594505,
+        "FF": 0.6884704728945579
+      }
+    },
+    {
+      "name": "E_safe",
+      "report": "D:\\DSH\\FPGAproject\\calibration\\reports\\E_csynth.rpt",
+      "plan": "D:\\DSH\\FPGAproject\\calibration\\plans\\E.json",
+      "actual": {
+        "DSP": 260.0,
+        "LUT": 116396.0,
+        "BRAM": 160.0,
+        "FF": 80331.0
+      },
+      "predicted_sum": {
+        "DSP": 259.0994415283203,
+        "LUT": 94887.35498046875,
+        "BRAM": 140.97449135780334,
+        "FF": 138149.64990234375
+      },
+      "plan_estimated_after_calibration": {
+        "DSP": 259.0994415283203,
+        "LUT": 94887.35498046875,
+        "BRAM": 140.97449135780334,
+        "FF": 138149.64990234375
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.278,
+        "Uncertainty": 2.7
+      },
+      "ratio_actual_over_pred": {
+        "DSP": 1.003475725251925,
+        "LUT": 1.2266755672972285,
+        "BRAM": 1.1349571008127177,
+        "FF": 0.5814781293820503
+      }
+    }
+  ]
+}

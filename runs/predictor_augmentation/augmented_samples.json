@@ -1,0 +1,55 @@
+{
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00000_L0_FP_0_0_lat4.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 32,
+      "irow": 32,
+      "ich": 2,
+      "och": 16,
+      "max_pool": false,
+      "abit": 8,
+      "wbit": 4,
+      "obit": 2,
+      "kp": 3,
+      "np": 2,
+      "gb": 3,
+      "w_sep": 1,
+      "a_sep": 2,
+      "simd": 1,
+      "pe": 16,
+      "actp": 1,
+      "kpf": 3,
+      "in_pe": 1,
+      "lshift": 10,
+      "incbit": 16,
+      "biasbit": 21
+    },
+    "_meta": {
+      "cell_id": "L0_FP_0_0_lat4.0",
+      "layer": 0,
+      "sample_name": "S00000_L0_FP_0_0_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 97,
+        "LUT": 14422,
+        "FF": 23003,
+        "BRAM": 4,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.42,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00000_L0_FP_0_0_lat4.0_000\\vitis_hls.log"
+  }
+}

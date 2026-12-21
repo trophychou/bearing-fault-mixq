@@ -1,0 +1,271 @@
+{
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00030_L4_FP_0_1_lat4.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 8,
+      "irow": 8,
+      "ich": 32,
+      "och": 48,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 4,
+      "pe": 6,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 32,
+      "lshift": 13,
+      "incbit": 21,
+      "biasbit": 18
+    },
+    "_meta": {
+      "cell_id": "L4_FP_0_1_lat4.0",
+      "layer": 4,
+      "sample_name": "S00030_L4_FP_0_1_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 2,
+        "LUT": 12157,
+        "FF": 13878,
+        "BRAM": 22,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.42,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00030_L4_FP_0_1_lat4.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00031_L4_FP_0_1_lat10.0_000": {
+    "Type": {
+      "Packing": "FP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 8,
+      "irow": 8,
+      "ich": 32,
+      "och": 48,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 3,
+      "np": 5,
+      "gb": 2,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 4,
+      "pe": 12,
+      "actp": 3,
+      "kpf": 1,
+      "in_pe": 16,
+      "lshift": 8,
+      "incbit": 19,
+      "biasbit": 11
+    },
+    "_meta": {
+      "cell_id": "L4_FP_0_1_lat10.0",
+      "layer": 4,
+      "sample_name": "S00031_L4_FP_0_1_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 3,
+        "LUT": 17539,
+        "FF": 4827,
+        "BRAM": 20,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.27,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00031_L4_FP_0_1_lat10.0_000\\vitis_hls.log",
+    "_recovered": true
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00032_L4_KP_0_0_lat4.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 8,
+      "irow": 8,
+      "ich": 32,
+      "och": 48,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 8,
+      "pe": 6,
+      "actp": 3,
+      "kpf": 3,
+      "in_pe": 4,
+      "lshift": 11,
+      "incbit": 19,
+      "biasbit": 9,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L4_KP_0_0_lat4.0",
+      "layer": 4,
+      "sample_name": "S00032_L4_KP_0_0_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 147,
+        "LUT": 82593,
+        "FF": 89237,
+        "BRAM": 34,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.576,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00032_L4_KP_0_0_lat4.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00033_L4_KP_0_0_lat10.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": false,
+      "DW": false,
+      "Latency": 10.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 8,
+      "irow": 8,
+      "ich": 32,
+      "och": 48,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 32,
+      "pe": 2,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 2,
+      "lshift": 7,
+      "incbit": 3,
+      "biasbit": 12,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L4_KP_0_0_lat10.0",
+      "layer": 4,
+      "sample_name": "S00033_L4_KP_0_0_lat10.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 64,
+        "LUT": 45452,
+        "FF": 39660,
+        "BRAM": 24,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 10.0,
+        "AchievedClockPeriod": 7.283,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00033_L4_KP_0_0_lat10.0_000\\vitis_hls.log"
+  },
+  "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00034_L4_KP_0_1_lat4.0_000": {
+    "Type": {
+      "Packing": "KP",
+      "LUT": true,
+      "DW": false,
+      "Latency": 4.0
+    },
+    "Config": {
+      "k": 3,
+      "icol": 8,
+      "irow": 8,
+      "ich": 32,
+      "och": 48,
+      "max_pool": false,
+      "abit": 2,
+      "wbit": 2,
+      "obit": 2,
+      "kp": 2,
+      "np": 6,
+      "gb": -1,
+      "w_sep": 1,
+      "a_sep": 1,
+      "simd": 4,
+      "pe": 4,
+      "actp": 2,
+      "kpf": 1,
+      "in_pe": 4,
+      "lshift": 12,
+      "incbit": 7,
+      "biasbit": 19,
+      "pack_flag": false
+    },
+    "_meta": {
+      "cell_id": "L4_KP_0_1_lat4.0",
+      "layer": 4,
+      "sample_name": "S00034_L4_KP_0_1_lat4.0_000"
+    },
+    "Syn_Res": {
+      "resources": {
+        "DSP": 2,
+        "LUT": 9990,
+        "FF": 7987,
+        "BRAM": 6,
+        "URAM": 0
+      },
+      "timing": {
+        "TargetClockPeriod": 4.0,
+        "AchievedClockPeriod": 3.42,
+        "PipelineII": 1
+      }
+    },
+    "_hc": 0,
+    "_log": "D:\\DSH\\FPGAproject\\runs\\predictor_augmentation\\generated\\S00034_L4_KP_0_1_lat4.0_000\\vitis_hls.log"
+  }
+}
