@@ -218,7 +218,7 @@ if __name__ == '__main__':
     # the framework Generate_HLS scripts)
     gh.model = model
 
-    # framework template path ../../HLS_Templates is relative to DAC_SDC
+    # framework template path ../../HLS_Templates is relative to cwru2ch
     os.chdir(gh.DAC_DIR)
     os.makedirs('./DP_debug', exist_ok=True)
 

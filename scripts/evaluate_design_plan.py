@@ -19,7 +19,7 @@ import torch
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
 FW = ROOT / "src" / "framework"
-for p in (SCRIPTS, ROOT / "src", FW / "Generator" / "DAC_SDC",
+for p in (SCRIPTS, ROOT / "src", FW / "Generator" / "cwru2ch",
           FW / "Generator", FW / "DSP_explorer", FW / "Opt_Definition"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))

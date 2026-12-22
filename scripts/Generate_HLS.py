@@ -13,7 +13,7 @@ if PROJECT_SRC not in sys.path:
     sys.path.insert(0, PROJECT_SRC)
 
 FRAMEWORK_ROOT = os.path.join(ROOT, "src", "framework")
-DAC_DIR = os.path.join(FRAMEWORK_ROOT, "Generator", "DAC_SDC")
+DAC_DIR = os.path.join(FRAMEWORK_ROOT, "Generator", "cwru2ch")
 for _p in (DAC_DIR, os.path.join(FRAMEWORK_ROOT, "Generator"),
            os.path.join(FRAMEWORK_ROOT, "DSP_explorer"),
            os.path.join(FRAMEWORK_ROOT, "Opt_Definition")):

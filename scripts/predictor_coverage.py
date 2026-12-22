@@ -33,7 +33,7 @@ SAMPLING = FRAMEWORK / "Sampling"
 DEFAULT_DATA = FRAMEWORK / "Dataset" / "6_OPT_5000" / "data_s0_n5000.json"
 
 for p in (SRC, ROOT / "scripts", SAMPLING,
-          FRAMEWORK / "Generator" / "DAC_SDC",
+          FRAMEWORK / "Generator" / "cwru2ch",
           FRAMEWORK / "Generator",
           FRAMEWORK / "DSP_explorer",
           FRAMEWORK / "Opt_Definition"):

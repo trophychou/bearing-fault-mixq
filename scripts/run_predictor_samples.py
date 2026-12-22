@@ -34,7 +34,7 @@ SAMPLING = FRAMEWORK / "Sampling"
 TEMPLATE = FRAMEWORK / "HLS_Templates"
 DEFAULT_VPP = r"D:\AMDDesignTools2\2025.2\Vitis\bin\v++.bat"
 
-for p in (SCRIPTS, SAMPLING, FRAMEWORK / "Generator" / "DAC_SDC",
+for p in (SCRIPTS, SAMPLING, FRAMEWORK / "Generator" / "cwru2ch",
           FRAMEWORK / "DSP_explorer", FRAMEWORK / "Opt_Definition"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
