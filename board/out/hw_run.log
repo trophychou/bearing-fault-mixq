@@ -1,0 +1,67 @@
+[sudo] password for ubuntu: input /home/ubuntu/synthetic_all_shuffled_feat.bin mode features frames 45600 of 45600
+normal zone before drain 209072 7185
+drained MB 832 free 7181 low 7185
+found low page in chunk 0 off 0x0 pfn 0x7343a
+low page vaddr 0xffff6be30000 pfn 0x7343a phys 0x7343a000
+progress 1000 pred_counts [253, 259, 254, 234] elapsed 0.77
+progress 2000 pred_counts [495, 520, 511, 474] elapsed 1.53
+progress 3000 pred_counts [725, 802, 744, 729] elapsed 2.29
+progress 4000 pred_counts [993, 1062, 976, 969] elapsed 3.06
+progress 5000 pred_counts [1220, 1324, 1220, 1236] elapsed 3.82
+progress 6000 pred_counts [1461, 1579, 1458, 1502] elapsed 4.58
+progress 7000 pred_counts [1724, 1846, 1700, 1730] elapsed 5.35
+progress 8000 pred_counts [1956, 2090, 1955, 1999] elapsed 6.11
+progress 9000 pred_counts [2206, 2349, 2185, 2260] elapsed 6.87
+progress 10000 pred_counts [2463, 2590, 2436, 2511] elapsed 7.64
+progress 11000 pred_counts [2691, 2840, 2700, 2769] elapsed 8.4
+progress 12000 pred_counts [2954, 3083, 2947, 3016] elapsed 9.16
+progress 13000 pred_counts [3180, 3343, 3206, 3271] elapsed 9.93
+progress 14000 pred_counts [3445, 3585, 3455, 3515] elapsed 10.69
+progress 15000 pred_counts [3689, 3835, 3691, 3785] elapsed 11.45
+progress 16000 pred_counts [3933, 4093, 3935, 4039] elapsed 12.22
+progress 17000 pred_counts [4214, 4349, 4174, 4263] elapsed 12.98
+progress 18000 pred_counts [4455, 4605, 4396, 4544] elapsed 13.74
+progress 19000 pred_counts [4711, 4840, 4653, 4796] elapsed 14.51
+progress 20000 pred_counts [4957, 5101, 4886, 5056] elapsed 15.27
+progress 21000 pred_counts [5214, 5337, 5151, 5298] elapsed 16.03
+progress 22000 pred_counts [5454, 5605, 5394, 5547] elapsed 16.8
+progress 23000 pred_counts [5727, 5864, 5630, 5779] elapsed 17.56
+progress 24000 pred_counts [5983, 6106, 5890, 6021] elapsed 18.32
+progress 25000 pred_counts [6241, 6368, 6134, 6257] elapsed 19.09
+progress 26000 pred_counts [6510, 6624, 6368, 6498] elapsed 19.85
+progress 27000 pred_counts [6762, 6876, 6606, 6756] elapsed 20.61
+progress 28000 pred_counts [7028, 7135, 6836, 7001] elapsed 21.38
+progress 29000 pred_counts [7278, 7394, 7090, 7238] elapsed 22.14
+progress 30000 pred_counts [7514, 7645, 7339, 7502] elapsed 22.9
+progress 31000 pred_counts [7758, 7898, 7575, 7769] elapsed 23.67
+progress 32000 pred_counts [8020, 8166, 7796, 8018] elapsed 24.43
+progress 33000 pred_counts [8293, 8442, 8029, 8236] elapsed 25.19
+progress 34000 pred_counts [8531, 8712, 8274, 8483] elapsed 25.95
+progress 35000 pred_counts [8776, 8947, 8555, 8722] elapsed 26.72
+progress 36000 pred_counts [9013, 9210, 8814, 8963] elapsed 27.48
+progress 37000 pred_counts [9247, 9467, 9059, 9227] elapsed 28.24
+progress 38000 pred_counts [9492, 9714, 9294, 9500] elapsed 29.01
+progress 39000 pred_counts [9761, 9985, 9527, 9727] elapsed 29.77
+progress 40000 pred_counts [10000, 10252, 9770, 9978] elapsed 30.53
+progress 41000 pred_counts [10235, 10508, 10031, 10226] elapsed 31.3
+progress 42000 pred_counts [10497, 10764, 10266, 10473] elapsed 32.06
+progress 43000 pred_counts [10743, 11002, 10536, 10719] elapsed 32.82
+progress 44000 pred_counts [11013, 11241, 10768, 10978] elapsed 33.59
+progress 45000 pred_counts [11260, 11503, 11004, 11233] elapsed 34.35
+DONE frames 45600 elapsed_sec 34.8076 ms_per_frame 0.7633 frames_per_sec 1310.1
+accelerator_ap_start_to_ap_done_ms: mean=0.5285 median=0.5279 p95=0.5330 p99=0.5332 min=0.4788 max=0.5762 ms
+ap_start_to_all_done_ms: mean=0.5371 median=0.5366 p95=0.5413 p99=0.5416 min=0.5329 max=0.5915 ms
+full_loop_per_frame_ms: mean=0.7582 median=0.7589 p95=0.7697 p99=0.7793 min=0.7440 max=1.2145 ms
+pred_counts [Normal,IR,OR,B]: [11400, 11651, 11149, 11400]
+saved /home/ubuntu/hw_beats_all.bin /home/ubuntu/hw_pred_u8.bin /home/ubuntu/hw_pred.csv
+first 10 predictions:
+0 3 B
+1 0 Normal
+2 0 Normal
+3 2 OR
+4 2 OR
+5 0 Normal
+6 1 IR
+7 0 Normal
+8 1 IR
+9 2 OR
